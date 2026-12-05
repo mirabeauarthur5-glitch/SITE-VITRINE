@@ -451,6 +451,52 @@ fieldset.field{border:0;padding:0;margin:0}
 .craft-steps li.past{color:rgba(230,218,199,.9)}
 .craft-steps li.on{color:var(--bronze-l);border-color:var(--bronze-l)}
 
+/* ---------- Atelier : « De l'idée à la pose » (4 étapes illustrées). État par défaut = état final ---------- */
+.method{margin-top:clamp(56px,7vw,96px);text-align:center}
+.method-kicker{font:500 .78rem/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--bronze-l);margin:0}
+.method-title{font-family:var(--serif);font-weight:400;font-size:clamp(1.8rem,3.6vw,2.9rem);color:#fff;margin:12px 0 0}
+.method-title em{color:var(--bronze-l);font-style:italic}
+.method-track{position:relative;height:1px;max-width:900px;margin:clamp(28px,4vw,46px) auto -1px;background:rgba(195,154,94,.18)}
+.method-line{position:absolute;inset:0;background:var(--bronze-l);transform-origin:0 50%}
+.method-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,26px);text-align:left}
+.m-step{position:relative;padding:22px 18px 24px;border:1px solid rgba(195,154,94,.22);background:linear-gradient(180deg,rgba(42,33,26,.7),rgba(23,18,14,.2))}
+.m-ill{display:block;width:100%;height:auto;aspect-ratio:4/3;margin-bottom:14px;overflow:visible}
+.m-num{font:400 2rem/1 var(--serif);color:var(--bronze-l)}
+.m-step h4{font-family:var(--serif);font-weight:500;font-size:1.35rem;color:#fff;margin:6px 0 8px}
+.m-step p{margin:0;color:var(--sand);font-size:.95rem;line-height:1.55}
+.method-done{display:inline-flex;align-items:center;gap:14px;margin:clamp(30px,4vw,44px) 0 0;font:400 clamp(1.4rem,2.6vw,2rem)/1.1 var(--serif);color:#fff}
+.m-done-ic{width:52px;height:52px;flex:none}.m-done-ic circle{fill:#4F6B3E;stroke:var(--bronze-l);stroke-width:1.5}.m-done-ic path{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.method-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:clamp(30px,4vw,48px)}
+@media (max-width:960px){.method-grid{grid-template-columns:repeat(2,1fr)}.method-track{display:none}}
+@media (max-width:520px){.method-grid{grid-template-columns:1fr}.m-ill{max-width:250px;margin-left:auto;margin-right:auto}.method-cta .btn{width:100%}}
+/* dessins */
+.method .m-wall{fill:#CDBB9F}
+.method .m-win{fill:url(#cgSky);stroke:#2A211A;stroke-width:5}
+.method .m-win-x{stroke:#2A211A;stroke-width:4;fill:none}
+.method .m-tape-case{fill:#C39A5E;stroke:#2A211A;stroke-width:2}
+.method .m-tape-band{fill:#F1E9DC;stroke:#8F6330;stroke-width:1}
+.method .m-tape-ticks{stroke:#2A211A;stroke-width:1.2;fill:none}
+.method .m-dim{font:500 11px var(--sans);fill:var(--bronze-l);letter-spacing:.08em}
+.method .m-paper{fill:#F1E9DC}
+.method .m-grid{stroke:#9DB4C8;stroke-width:.8;stroke-opacity:.6;fill:none}
+.method .m-plan{fill:none;stroke:#2A211A;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+.method .m-plan2{stroke:#8F6330;stroke-width:2.5}
+.method .m-pencil path{fill:#C39A5E;stroke:#2A211A;stroke-width:1.5}
+.method .m-pencil .m-pencil-tip{fill:#F1E9DC}
+.method .m-bench{fill:#5E3B22}.method .m-bench-leg{stroke:#5E3B22;stroke-width:8;fill:none}
+.method .m-plank rect{fill:#C39A5E;stroke:#8F6330;stroke-width:1.5}
+.method .m-grain{stroke:#8F6330;stroke-width:1.4;fill:none;stroke-opacity:.8}
+.method .m-saw-blade{fill:#D8DDE1;stroke:#2A211A;stroke-width:1.5}
+.method .m-saw-handle{fill:#5E3B22;stroke:#2A211A;stroke-width:1.5}
+.method .m-saw-teeth{fill:none;stroke:#2A211A;stroke-width:1.2;stroke-linejoin:round}
+.method .m-chips circle{fill:#E6C79A}
+.method .m-frame{fill:#2A211A}
+.method .m-inside{fill:#FFD9A0}
+.method .m-door rect{fill:#8F6330;stroke:#5E3B22;stroke-width:1.5}
+.method .m-door .m-panel{fill:#9A6B3F}
+.method .m-knob{fill:#F1E9DC}
+.method .m-check circle{fill:#4F6B3E}.method .m-check path{fill:none;stroke:#fff;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+
 
 /* =========================================================
    MOTION DESIGN (js/motion.js) — transform / opacity uniquement
