@@ -307,6 +307,15 @@
           .from(q('.m-check'), { scale: 0, opacity: 0, transformOrigin: '50% 50%', duration: 0.5, ease: 'back.out(2.4)' }, t + 2.6);
       }
     });
+    var done = $('.method-done', box);
+    if (done) {
+      var tick = $$('path', done), ring = $$('circle', done), end = 0.35 + 3 * 0.45 + 3.2;
+      g.set(done, { autoAlpha: 0, y: 16 }); g.set(tick, { strokeDasharray: 1, strokeDashoffset: 1 });
+      tl.to(done, { autoAlpha: 1, y: 0, duration: 0.6, ease: 'power2.out' }, end)
+        .from(ring, { scale: 0, transformOrigin: '50% 50%', duration: 0.5, ease: 'back.out(2.6)' }, end)
+        .to(tick, { strokeDashoffset: 0, duration: 0.5, ease: 'power2.out' }, end + 0.35);
+      undo.push(function () { g.set(done, { clearProps: CLEAR }); g.set(tick, { clearProps: 'strokeDasharray,strokeDashoffset' }); });
+    }
     undo.push(function () { g.set(cards, { clearProps: CLEAR }); });
     ST.create({ trigger: box, start: 'top 78%', once: true, onEnter: function () { tl.play(); } });
   }
