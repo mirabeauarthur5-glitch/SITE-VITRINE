@@ -20,20 +20,16 @@
     return { t: 'v', src: 'assets/video/' + name + '.mp4', poster: 'assets/posters/' + name + '.webp' };
   };
   var LIST = portrait
-    ? [IMG('0031'), VID('0040'), IMG('0035'), VID('0096'), IMG('0036'), VID('0092'), IMG('0063'), VID('0104')]
-    : [IMG('0045'), VID('n03'), IMG('0036'), VID('0081'), IMG('0043'), VID('0073'), IMG('0063')];
-  // Économie de données : pas de vidéos dans le diaporama si « Économiseur de données » est actif
-  // ou si la connexion est lente (2G/3G), fréquent sur réseau mobile. Les vidéos restent dans le catalogue.
-  var conn = navigator.connection || {};
-  var light = !!conn.saveData || /(^|-)2g$|^3g$/.test(conn.effectiveType || '');
-  if (reduce || light) LIST = LIST.filter(function (s) { return s.t === 'p'; });
+    ? [IMG('0031'), VID('0044'), IMG('0035'), VID('0096'), IMG('0036'), VID('0092'), IMG('0063'), VID('0104')]
+    : [IMG('0045'), VID('0106'), IMG('0036'), VID('0081'), IMG('0043'), VID('0073'), IMG('0063')];
+  if (reduce) LIST = LIST.filter(function (s) { return s.t === 'p'; });
 
   var box = $('#slides'), bars = $('#bars'), hero = $('#accueil'), ppBtn = $('#pp'), count = $('#count');
   var els = [], cur = -1, timer = null, paused = reduce, startAt = 0, remain = 0;
 
   function dur(s) {
     if (s.t === 'p') return 7;
-    var d = 8;
+    var d = 10;
     DATA.forEach(function (i) { if (i.file === s.src) d = i.dur; });
     return Math.min(Math.max(d, 5), 10);
   }

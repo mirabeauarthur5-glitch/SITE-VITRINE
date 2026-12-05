@@ -151,7 +151,7 @@ Les règles RLS Supabase ont été testées en base (rôle anonyme) ; le flux na
 - **SEO** : données structurées enrichies (entreprise locale `HomeAndConstructionBusiness` + `FurnitureStore`, 5 services, zone Pointe-Noire, contact), page Catalogue (`CollectionPage` + fil d'Ariane), titre d'accueil avec les mots-clés « menuiserie aluminium et bois, meubles sur mesure », balises Twitter et géolocalisation.
 - **Sitemap** : `sitemap.xml` et `robots.txt` sont **régénérés à chaque build** par `scripts/gen-sitemap.js` (2 pages + toutes les photos du catalogue, pour Google Images).
 - **Doublon** : le projet Vercel « site-vitrine » publie le même site sur `site-vitrine-ashen-theta.vercel.app` ; cette adresse reçoit `X-Robots-Tag: noindex` pour que Google n'indexe que l'adresse officielle.
-- **Performance** : logo en WebP (115 Ko → 10 Ko), photos du diaporama en 828 px sur téléphone, diaporama sans vidéos si « Économiseur de données » ou connexion 2G/3G.
+- **Performance** : logo en WebP (115 Ko → 10 Ko), photos du diaporama en 828 px sur téléphone, diaporama inchangé (vidéos conservées).
 - **Sécurité** : en-têtes HSTS, `Cross-Origin-Opener-Policy`, CSP `upgrade-insecure-requests` ; README, DESIGN-DNA et migrations Supabase ne sont plus publiés en ligne (`.vercelignore`).
 
 ### Le jour où le site a son propre nom de domaine
@@ -161,7 +161,7 @@ Les règles RLS Supabase ont été testées en base (rôle anonyme) ; le flux na
 
 ### Doublons vidéo retirés (05/12/2026)
 Audit par empreinte d'image (1 image/s, toutes les paires de vidéos) : 3 doublons trouvés, la meilleure version est gardée.
-- `VID-20261112-WA0106` (640×362) = `calvin-home-n03` (854×480) → n03 gardée (aussi dans le showroom et le diaporama).
-- `VID-20261112-WA0044` (480×864) = `VID-20261112-WA0040` (576×1024) → WA0040 gardée (diaporama mobile).
+- `VID-20261112-WA0106` (640×362) = `calvin-home-n03` (854×480) → n03 gardée au catalogue ; WA0106 reste sur l'accueil (showroom + diaporama), à la demande du client.
+- `VID-20261112-WA0044` (480×864) = `VID-20261112-WA0040` (576×1024) → WA0040 gardée au catalogue ; WA0044 reste dans le diaporama mobile de l'accueil.
 - `VID-20261112-WA0041` (480×864, filigrane TikTok) = `VID-20261116-WA0066` (720×1280) → WA0066 gardée.
 Aucun doublon parmi les 90 photos. Catalogue : 118 articles = 90 photos + 28 vidéos.
