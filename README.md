@@ -158,3 +158,10 @@ Les règles RLS Supabase ont été testées en base (rôle anonyme) ; le flux na
 1. Vercel → projet calvin-home → Settings → Domains : ajouter le domaine.
 2. Vercel → Environment Variables : `SITE_URL=https://votre-domaine` (sitemap et robots.txt suivent).
 3. Remplacer `https://site-vitrine-ciry.vercel.app` par le nouveau domaine dans `index.html` et `catalogue.html` (canonical, Open Graph, JSON-LD).
+
+### Doublons vidéo retirés (05/12/2026)
+Audit par empreinte d'image (1 image/s, toutes les paires de vidéos) : 3 doublons trouvés, la meilleure version est gardée.
+- `VID-20261112-WA0106` (640×362) = `calvin-home-n03` (854×480) → n03 gardée (aussi dans le showroom et le diaporama).
+- `VID-20261112-WA0044` (480×864) = `VID-20261112-WA0040` (576×1024) → WA0040 gardée (diaporama mobile).
+- `VID-20261112-WA0041` (480×864, filigrane TikTok) = `VID-20261116-WA0066` (720×1280) → WA0066 gardée.
+Aucun doublon parmi les 90 photos. Catalogue : 118 articles = 90 photos + 28 vidéos.

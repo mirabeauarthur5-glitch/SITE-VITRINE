@@ -15,10 +15,13 @@
   var portrait = window.matchMedia('(max-width:720px), (orientation:portrait)').matches;
   var IMG = function (n) { return { t: 'p', src: 'assets/img/IMG-20261112-WA' + n + '.webp',
     srcset: 'assets/hero/IMG-20261112-WA' + n + '-828.webp 828w, assets/img/IMG-20261112-WA' + n + '.webp 1280w' }; };
-  var VID = function (n) { return { t: 'v', src: 'assets/video/VID-20261112-WA' + n + '.mp4', poster: 'assets/posters/VID-20261112-WA' + n + '.webp' }; };
+  var VID = function (n) {
+    var name = /^n\d/.test(n) ? 'calvin-home-' + n : 'VID-20261112-WA' + n;
+    return { t: 'v', src: 'assets/video/' + name + '.mp4', poster: 'assets/posters/' + name + '.webp' };
+  };
   var LIST = portrait
-    ? [IMG('0031'), VID('0044'), IMG('0035'), VID('0096'), IMG('0036'), VID('0092'), IMG('0063'), VID('0104')]
-    : [IMG('0045'), VID('0106'), IMG('0036'), VID('0081'), IMG('0043'), VID('0073'), IMG('0063')];
+    ? [IMG('0031'), VID('0040'), IMG('0035'), VID('0096'), IMG('0036'), VID('0092'), IMG('0063'), VID('0104')]
+    : [IMG('0045'), VID('n03'), IMG('0036'), VID('0081'), IMG('0043'), VID('0073'), IMG('0063')];
   // Économie de données : pas de vidéos dans le diaporama si « Économiseur de données » est actif
   // ou si la connexion est lente (2G/3G), fréquent sur réseau mobile. Les vidéos restent dans le catalogue.
   var conn = navigator.connection || {};

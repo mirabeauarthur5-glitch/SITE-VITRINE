@@ -37,7 +37,7 @@ window.CH_CATALOGUE=[
 "w":854,
 "h":480,
 "cat":"garnissage",
-"title":"Salon : fauteuils bleu marine et coussins",
+"title":"Showroom : salon, canapés bleu marine et coussins",
 "dur":55,
 "ref":"CH-V203",
 "nouveau":true
@@ -225,18 +225,6 @@ window.CH_CATALOGUE=[
 "ref":"CH-0040"
 },
 {
-"n":41,
-"type":"video",
-"file":"assets/video/VID-20261112-WA0041.mp4",
-"thumb":"assets/posters/VID-20261112-WA0041.webp",
-"w":356,
-"h":640,
-"cat":"decoration",
-"title":"Salle à manger",
-"dur":6,
-"ref":"CH-0041"
-},
-{
 "n":42,
 "type":"photo",
 "file":"assets/img/IMG-20261112-WA0042.webp",
@@ -257,18 +245,6 @@ window.CH_CATALOGUE=[
 "cat":"garnissage",
 "title":"Canapé d’angle en tissu gris",
 "ref":"CH-0043"
-},
-{
-"n":44,
-"type":"video",
-"file":"assets/video/VID-20261112-WA0044.mp4",
-"thumb":"assets/posters/VID-20261112-WA0044.webp",
-"w":356,
-"h":640,
-"cat":"decoration",
-"title":"Salon aménagé",
-"dur":28,
-"ref":"CH-0044"
 },
 {
 "n":45,
@@ -933,18 +909,6 @@ window.CH_CATALOGUE=[
 "cat":"bois",
 "title":"Meuble TV",
 "ref":"CH-0105"
-},
-{
-"n":106,
-"type":"video",
-"file":"assets/video/VID-20261112-WA0106.mp4",
-"thumb":"assets/posters/VID-20261112-WA0106.webp",
-"w":640,
-"h":362,
-"cat":"garnissage",
-"title":"Showroom : salon et canapés",
-"dur":55,
-"ref":"CH-0106"
 },
 {
 "n":301,
