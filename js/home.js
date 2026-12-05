@@ -21,7 +21,7 @@
   };
   var LIST = portrait
     ? [IMG('0031'), VID('0044'), IMG('0035'), VID('0096'), IMG('0036'), VID('0092'), IMG('0063'), VID('0104')]
-    : [IMG('0045'), VID('0106'), IMG('0036'), VID('0081'), IMG('0043'), VID('0073'), IMG('0063')];
+    : [IMG('0045'), VID('0044'), IMG('0036'), VID('0106'), IMG('0043'), VID('0081'), IMG('0063'), VID('0073')];
   if (reduce) LIST = LIST.filter(function (s) { return s.t === 'p'; });
 
   var box = $('#slides'), bars = $('#bars'), hero = $('#accueil'), ppBtn = $('#pp'), count = $('#count');
