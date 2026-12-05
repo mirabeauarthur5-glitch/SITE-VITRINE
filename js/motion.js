@@ -279,6 +279,38 @@
     ST.create({ trigger: scene, start: 'top 75%', once: true, onEnter: function () { tl.play(); } });
   }
 
+  /* ---------- « De l'idée à la pose » : 4 étapes, chaque dessin s'anime à son entrée dans l'écran ----------
+     transform / opacity + tracé de traits SVG. Sans animation, le CSS montre l'état final. */
+  function method() {
+    var box = $('.method'); if (!box) return;
+    var cards = $$('.m-step', box), line = $('.method-line', box);
+    g.set(cards, { autoAlpha: 0, y: 34 });
+    if (line) g.set(line, { scaleX: 0 });
+    var tl = g.timeline({ paused: true });
+    if (line) tl.to(line, { scaleX: 1, duration: 2.2, ease: 'power1.inOut' }, 0);
+    tl.to(cards, { autoAlpha: 1, y: 0, duration: 0.7, stagger: 0.45, ease: 'power2.out', clearProps: CLEAR }, 0);
+    cards.forEach(function (c, i) {
+      var t = 0.35 + i * 0.45, q = function (s) { return $$(s, c); };
+      if (i === 0) {
+        tl.fromTo(q('.m-tape-band, .m-tape-ticks'), { scaleX: 0, transformOrigin: '0% 50%' }, { scaleX: 1, duration: 1.1, ease: 'power2.out' }, t)
+          .from(q('.m-dim'), { opacity: 0, y: 6, duration: 0.5 }, t + 0.9);
+      } else if (i === 1) {
+        g.set(q('.m-plan'), { strokeDasharray: 1, strokeDashoffset: 1 });
+        tl.to(q('.m-plan'), { strokeDashoffset: 0, duration: 1.3, stagger: 0.5, ease: 'power1.inOut' }, t)
+          .from(q('.m-pencil'), { x: -96, y: -70, duration: 1.3, ease: 'power1.inOut' }, t);
+      } else if (i === 2) {
+        tl.fromTo(q('.m-saw'), { x: 0 }, { x: -26, duration: 0.32, repeat: 5, yoyo: true, ease: 'sine.inOut' }, t)
+          .from(q('.m-chips circle'), { scale: 0, opacity: 0, transformOrigin: '50% 50%', duration: 0.4, stagger: 0.12, ease: 'back.out(3)' }, t + 0.4);
+      } else if (i === 3) {
+        tl.to(q('.m-door'), { scaleX: 0.42, transformOrigin: '0% 50%', duration: 1.1, ease: 'power2.inOut' }, t + 0.2)
+          .to(q('.m-door'), { scaleX: 1, duration: 0.9, ease: 'power2.inOut' }, t + 1.9)
+          .from(q('.m-check'), { scale: 0, opacity: 0, transformOrigin: '50% 50%', duration: 0.5, ease: 'back.out(2.4)' }, t + 2.6);
+      }
+    });
+    undo.push(function () { g.set(cards, { clearProps: CLEAR }); });
+    ST.create({ trigger: box, start: 'top 78%', once: true, onEnter: function () { tl.play(); } });
+  }
+
   /* ---------- Interactions de validation (appelées par home.js) ---------- */
   window.CH_motion = {
     invalid: function (field) {
@@ -295,7 +327,7 @@
     root.classList.add('mo');
     var offPages = function () {};
     try {
-      heroIntro(); scrollReveals(); reviewCards(); catalogue(); interior(); offPages = pageTransitions();
+      heroIntro(); scrollReveals(); reviewCards(); catalogue(); interior(); method(); offPages = pageTransitions();
     } catch (err) {                                  // en cas de problème : on rend tout visible
       if (window.console) console.warn('CALVIN HOME motion désactivé :', err);
       g.delayedCall(0, function () { mm.revert(); });
