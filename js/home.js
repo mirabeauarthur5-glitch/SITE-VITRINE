@@ -13,11 +13,15 @@
   /* ---------- Hero : diaporama photos + vidéos réelles ---------- */
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var portrait = window.matchMedia('(max-width:720px), (orientation:portrait)').matches;
-  var IMG = function (n) { return { t: 'p', src: 'assets/img/IMG-20261112-WA' + n + '.webp' }; };
-  var VID = function (n) { return { t: 'v', src: 'assets/video/VID-20261112-WA' + n + '.mp4', poster: 'assets/posters/VID-20261112-WA' + n + '.webp' }; };
+  var IMG = function (n) { return { t: 'p', src: 'assets/img/IMG-20261112-WA' + n + '.webp',
+    srcset: 'assets/hero/IMG-20261112-WA' + n + '-828.webp 828w, assets/img/IMG-20261112-WA' + n + '.webp 1280w' }; };
+  var VID = function (n) {
+    var name = /^n\d/.test(n) ? 'calvin-home-' + n : 'VID-20261112-WA' + n;
+    return { t: 'v', src: 'assets/video/' + name + '.mp4', poster: 'assets/posters/' + name + '.webp' };
+  };
   var LIST = portrait
     ? [IMG('0031'), VID('0044'), IMG('0035'), VID('0096'), IMG('0036'), VID('0092'), IMG('0063'), VID('0104')]
-    : [IMG('0045'), VID('0106'), IMG('0036'), VID('0081'), IMG('0043'), VID('0073'), IMG('0063')];
+    : [IMG('0045'), VID('0044'), IMG('0036'), VID('0106'), IMG('0043'), VID('0081'), IMG('0063'), VID('0073')];
   if (reduce) LIST = LIST.filter(function (s) { return s.t === 'p'; });
 
   var box = $('#slides'), bars = $('#bars'), hero = $('#accueil'), ppBtn = $('#pp'), count = $('#count');
@@ -25,7 +29,7 @@
 
   function dur(s) {
     if (s.t === 'p') return 7;
-    var d = 8;
+    var d = 10;
     DATA.forEach(function (i) { if (i.file === s.src) d = i.dur; });
     return Math.min(Math.max(d, 5), 10);
   }
@@ -36,7 +40,7 @@
       if (s.t === 'p') {
         var im = new Image(); im.alt = ''; im.decoding = 'async';
         if (k === 0) im.fetchPriority = 'high'; else im.loading = 'lazy';
-        im.src = s.src; d.appendChild(im);
+        im.sizes = '100vw'; im.srcset = s.srcset; im.src = s.src; d.appendChild(im);
       } else {
         var v = document.createElement('video');
         v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true;

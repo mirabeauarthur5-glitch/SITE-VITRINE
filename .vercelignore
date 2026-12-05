@@ -1,2 +1,6 @@
 sources/
 .claude/
+README.md
+DESIGN-DNA.md
+supabase/
+.env.example
