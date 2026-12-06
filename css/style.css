@@ -521,3 +521,27 @@ fieldset.field{border:0;padding:0;margin:0}
 .h2+.lead{margin-top:22px}
 .footer .signature{margin-top:14px;max-width:34ch;font-family:var(--serif);font-style:italic;font-size:1.25rem;line-height:1.3;color:var(--bronze-l)}
 @media (prefers-reduced-motion:reduce){.btn.hl::after{animation:none}.ptr{display:none}}
+
+/* ============ SALON 3D (section #salon3d) ============ */
+.salon3d{background:var(--cream)}
+.salon3d .lead{margin-top:22px}
+.s3-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;margin-top:clamp(36px,5vw,64px);align-items:stretch}
+.s3-stage{position:relative;overflow:hidden;background:#E6DAC7;min-height:min(68vh,620px)}
+.s3-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+.s3-stage canvas:active{cursor:grabbing}
+.s3-fallback .s3-stage{background:url(../assets/img/IMG-20261112-WA0042.webp) center/cover}
+.s3-tag{position:absolute;left:14px;bottom:14px;z-index:2;font-size:12.5px;letter-spacing:.08em;background:rgba(250,247,242,.86);color:var(--muted);padding:5px 12px}
+.s3-side{display:flex;flex-direction:column;gap:14px}
+.s3-steps{list-style:none;margin:0;padding:0;display:grid;gap:8px;align-content:start;counter-reset:s3}
+.s3-steps li{position:relative;padding:15px 18px 15px 56px;background:var(--ivory);border:1px solid var(--line);opacity:.5;transition:opacity .4s var(--ease),transform .4s var(--ease),border-color .4s}
+.s3-steps li::before{counter-increment:s3;content:"0" counter(s3);position:absolute;left:18px;top:15px;font-family:var(--serif,"Cormorant Garamond",serif);font-size:20px;color:var(--bronze);font-variant-numeric:lining-nums}
+.s3-steps li b{display:block;font-weight:500;color:var(--ink-2)}
+.s3-steps li span{font-size:14.5px;color:var(--muted)}
+.s3-steps li.done{opacity:.85}
+.s3-steps li.on{opacity:1;border-color:var(--bronze);transform:translateX(-6px)}
+.s3-cta{display:flex;gap:10px;flex-wrap:wrap}
+.s3-cta .btn{flex:1;justify-content:center}
+@media (max-width:960px){.s3-grid{grid-template-columns:minmax(0,1fr)}.s3-stage{min-height:0;aspect-ratio:4/5}.s3-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.s3-steps li.on{transform:none}.s3-steps li:last-child{grid-column:1/-1}}
+@media (max-width:420px){.s3-steps li{padding:12px 12px 12px 44px}.s3-steps li::before{left:12px;top:12px;font-size:18px}}
+@media (prefers-reduced-motion:reduce){.s3-steps li{transition:none}}
+.s3-replay{background:transparent;font-family:inherit;cursor:pointer}
