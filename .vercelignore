@@ -4,3 +4,7 @@ README.md
 DESIGN-DNA.md
 supabase/
 .env.example
+# Réglages Cloudflare (inutiles sur Vercel)
+wrangler.jsonc
+.assetsignore
+_headers
